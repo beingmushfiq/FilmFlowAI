@@ -6,7 +6,7 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 export const fetchRecommendations = async (query: string) => {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/recommend?query=${encodeURIComponent(query)}`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/recommend?query=${encodeURIComponent(query)}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
