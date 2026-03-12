@@ -1,0 +1,10 @@
+# Base Requirements for FilmFlow AI Backend
+fastapi
+uvicorn
+google-generativeai
+supabase
+python-dotenv
+requests
+tmdbv3api
+pydantic
+pytest
