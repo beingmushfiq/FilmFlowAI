@@ -115,6 +115,36 @@ Final deployment, automated maintenance cron jobs, and Zapier-powered workflows.
 
 ---
 
+## 🚢 Full Deployment Guide
+
+Follow these steps to transition from local development to a live production environment.
+
+### 1. Database & Security (Supabase)
+1.  **Create a New Project** on [Supabase.com](https://supabase.com/).
+2.  **Apply Schema**: Go to the **SQL Editor** and paste the contents of `database/schema.sql`. Run the query to create your tables (`profiles`, `watchlists`, `user_preferences`).
+3.  **Enable Site URL**: In **Authentication > Settings**, add your Vercel deployment URL to the "Site URL" and "Redirect URLs".
+
+### 2. API Configuration (Intelligence)
+Gather your keys and ensure they are added to both your local `.env` and Vercel Environment Variables:
+- **`GEMINI_API_KEY`**: Get it from [Google AI Studio](https://aistudio.google.com/).
+- **`TMDB_API_KEY`**: Create an account on [TheMovieDB](https://www.themoviedb.org/) and generate an API Read Access Token.
+- **`SUPABASE_URL` & `SUPABASE_ANON_KEY`**: Found in **Project Settings > API**.
+
+### 3. Vercel Hosting (Production)
+FilmFlow AI is configured for a **Monorepo** deployment on Vercel:
+1.  **Connect Repo**: Import your GitHub repository to Vercel.
+2.  **Framework Preset**: Select **Next.js**.
+3.  **Environment Variables**: Add all keys mentioned above.
+4.  **Backend Proxy**: Vercel will automatically use `vercel.json` to route `/api/*` requests to the Python FastAPI backend.
+
+### 4. Automation (Trigger Phase)
+To enable daily syncs and AI maintenance:
+1.  **Modal Setup**: Install the Modal CLI (`pip install modal`) and run `modal token set`.
+2.  **Deploy Worker**: Run `modal deploy backend/modal_worker.py` to activate the daily trending movie sync.
+3.  **Zapier Integration**: Create a Zap that triggers on "New Item in Watchlist" and sends a POST request to your `/api/webhooks/zapier` endpoint.
+
+---
+
 ## 📄 License
 MIT License - Copyright (c) 2026 FilmFlow AI.
 
